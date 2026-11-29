@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Burushaski Bol — Speak, and Burushaski answers</title>
+<meta name="description" content="A voice-first prototype for learning Burushaski, an endangered language of Srinagar, in the recorded voices of its own elders.">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<header class="site-header">
+  <h1>Burushaski <span class="accent">Bol</span></h1>
+  <p class="tagline">Speak in your language. Burushaski answers in an elder's own voice.</p>
+</header>
+
+<main>
+
+  <p class="honest-note">
+    No speech technology today transcribes Burushaski — so every Burushaski word here is a
+    real elder's recorded voice. You speak in English, Urdu or Hindi; Burushaski answers in
+    the elder's own voice.
+  </p>
+
+  <!-- ===== Voice-first core flow ===== -->
+  <section class="ask-section" aria-label="Ask by voice">
+    <div class="lang-row">
+      <label for="langSelect">I will speak in</label>
+      <select id="langSelect">
+        <option value="en-IN" selected>English</option>
+        <option value="ur-PK">Urdu</option>
+        <option value="hi-IN">Hindi</option>
+      </select>
+    </div>
+
+    <button id="micBtn" class="mic-btn" aria-label="Tap and speak">
+      <svg viewBox="0 0 24 24" width="52" height="52" aria-hidden="true"><path fill="currentColor" d="M12 15a3 3 0 0 0 3-3V6a3 3 0 1 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.92V21H7v2h10v-2h-4v-2.08A7 7 0 0 0 19 12h-2z"/></svg>
+    </button>
+    <p id="micStatus" class="mic-status">Tap the mic and ask — try “What is the Burushaski word for house?”</p>
+    <p id="heard" class="heard" aria-live="polite"></p>
+
+    <form id="typeForm" class="type-form">
+      <input id="typeInput" type="text" placeholder="…or type a word: house, water, dog" autocomplete="off">
+      <button type="submit">Ask</button>
+    </form>
+    <p id="noSpeech" class="no-speech" hidden>Voice input is not supported in this browser — typing above works the same way.</p>
+  </section>
+
+  <!-- ===== Answer card ===== -->
+  <section id="answerCard" class="answer-card" hidden aria-live="polite">
+    <div class="answer-top">
+      <div>
+        <div id="aWord" class="a-word"></div>
+        <div id="aPerso" class="a-perso" dir="rtl" lang="ur"></div>
+      </div>
+      <button id="aPlay" class="play-btn" aria-label="Play the elder's pronunciation">▶ Hear the elder</button>
+    </div>
+    <div class="a-meta">
+      <span id="aIpa" class="a-ipa"></span>
+      <span id="aPos" class="a-pos"></span>
+    </div>
+    <p class="a-meaning">English: <strong id="aMeaning"></strong></p>
+    <div class="a-equiv">
+      <div>Urdu: <span id="aUrdu" dir="rtl" lang="ur"></span></div>
+      <div>Kashmiri: <span id="aKashmiri" dir="rtl" lang="ks"></span> <span id="aKashIpa" class="a-ipa"></span></div>
+    </div>
+    <div class="a-examples">
+      <div class="ex">
+        <h4>Srinagar</h4>
+        <p id="aExS"></p>
+        <p id="aExSEn" class="ex-en"></p>
+      </div>
+      <div class="ex">
+        <h4>Gilgit</h4>
+        <p id="aExG"></p>
+        <p id="aExGEn" class="ex-en"></p>
+      </div>
+    </div>
+    <button id="aPractice" class="practice-link">Practise this word — listen &amp; repeat ↓</button>
+  </section>
+  <p id="notFound" class="not-found" hidden></p>
+
+  <!-- ===== Listen & Repeat ===== -->
+  <section class="practice-section" aria-label="Listen and repeat practice">
+    <h2>Listen &amp; Repeat</h2>
+    <p class="section-sub">Word of the day: <strong id="pWord"></strong> — <span id="pMeaning"></span></p>
+    <p class="honest-small">This is self-comparison practice. The app does not listen to or score your
+      Burushaski — no technology can transcribe it yet. You hear the elder, record yourself, and compare with your own ears.</p>
+    <div class="practice-controls">
+      <button id="pPlayElder">1 · Hear the elder</button>
+      <button id="pRecord">2 · Record yourself</button>
+      <button id="pCompare" disabled>3 · Hear both, back to back</button>
+    </div>
+    <p id="pStatus" class="mic-status"></p>
+    <button id="pNew" class="practice-link">Try a different word</button>
+  </section>
+
+  <!-- ===== Browse ===== -->
+  <section class="browse-section" aria-label="Browse all words">
+    <h2>Browse all <span id="browseCount"></span> words</h2>
+    <input id="browseSearch" type="search" placeholder="Search by English, Burushaski, Urdu or Kashmiri…" autocomplete="off">
+    <div id="browseGrid" class="browse-grid"></div>
+  </section>
+
+  <!-- ===== Oral archive ===== -->
+  <section class="oral-section" aria-label="Oral archive">
+    <h2>From the elders — the oral archive</h2>
+    <p class="section-sub">Full recordings from the Srinagar Burushaski community: a folktale, a devotional piece, and two folk songs.</p>
+    <div class="oral-list">
+      <div class="oral-item">
+        <h3>An Intelligent Old Man</h3>
+        <p>A Burushaski folktale, told by an elder.</p>
+        <audio controls preload="none" src="audio/oral/an-intelligent-old-man.mp3"></audio>
+      </div>
+      <div class="oral-item">
+        <h3>Um Ba Khudaye</h3>
+        <p>A traditional Burushaski devotional recording.</p>
+        <audio controls preload="none" src="audio/oral/um-ba-khudaye.mp3"></audio>
+      </div>
+      <div class="oral-item">
+        <h3>Folk Song 1</h3>
+        <p>A traditional Burushaski folk song.</p>
+        <audio controls preload="none" src="audio/oral/folk-song-1.mp3"></audio>
+      </div>
+      <div class="oral-item">
+        <h3>Folk Song 2</h3>
+        <p>A traditional Burushaski folk song.</p>
+        <audio controls preload="none" src="audio/oral/folk-song-2.mp3"></audio>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <p>Burushaski Bol — a voice-first prototype built for the Scaler × Wispr Flow “India Runs on Voice” hackathon, Round 2.
+     Dictionary and recordings come from the Srinagar Burushaski Digital Archive project.
+     Burushaski is an endangered language isolate, spoken in Srinagar by a small community of a few hundred people.</p>
+</footer>
+
+<audio id="player" preload="auto"></audio>
+<script src="app.js"></script>
+</body>
+</html>

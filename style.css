@@ -1,0 +1,184 @@
+:root{
+  --bg:#fdf8f1;
+  --surface:#ffffff;
+  --ink:#2b2118;
+  --muted:#7a6a58;
+  --accent:#b3541e;
+  --accent-dark:#8f3f13;
+  --accent-soft:#f7e3d3;
+  --border:#e8dcc9;
+  --radius:16px;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{
+  margin:0;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Georgia,'Times New Roman',serif;
+  line-height:1.55;
+}
+.site-header{
+  text-align:center;
+  padding:2.2rem 1rem 0.6rem;
+}
+.site-header h1{
+  margin:0;
+  font-size:2.4rem;
+  letter-spacing:.5px;
+}
+.site-header .accent{color:var(--accent)}
+.tagline{
+  margin:.4rem auto 0;
+  max-width:34rem;
+  color:var(--muted);
+  font-style:italic;
+}
+main{
+  max-width:44rem;
+  margin:0 auto;
+  padding:0 1rem 2rem;
+}
+.honest-note{
+  background:var(--accent-soft);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:.9rem 1.1rem;
+  font-size:.98rem;
+}
+section{margin-top:2.2rem}
+h2{font-size:1.45rem;margin:0 0 .4rem}
+.section-sub{color:var(--muted);margin:.2rem 0 1rem}
+
+/* ---- Ask / mic ---- */
+.ask-section{text-align:center;margin-top:1.6rem}
+.lang-row{
+  display:flex;justify-content:center;align-items:center;gap:.6rem;
+  font-family:system-ui,sans-serif;font-size:.95rem;color:var(--muted);
+}
+.lang-row select{
+  font-size:1rem;padding:.45rem .6rem;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+}
+.mic-btn{
+  margin:1.4rem auto .6rem;
+  width:132px;height:132px;border-radius:50%;
+  border:none;cursor:pointer;
+  background:var(--accent);color:#fff;
+  display:flex;align-items:center;justify-content:center;
+  box-shadow:0 10px 28px rgba(179,84,30,.35);
+  transition:transform .15s ease, background .15s ease;
+}
+.mic-btn:hover{transform:scale(1.04)}
+.mic-btn.listening{background:#c22f2f;animation:pulse 1.2s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(194,47,47,.45)}
+  70%{box-shadow:0 0 0 26px rgba(194,47,47,0)}
+  100%{box-shadow:0 0 0 0 rgba(194,47,47,0)}
+}
+.mic-status{color:var(--muted);min-height:1.4em;margin:.3rem 0}
+.heard{font-style:italic;min-height:1.4em;margin:.2rem 0}
+.type-form{
+  display:flex;gap:.5rem;justify-content:center;margin-top:.8rem;flex-wrap:wrap;
+}
+.type-form input{
+  flex:1 1 16rem;max-width:24rem;
+  font-size:1rem;padding:.65rem .8rem;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+}
+.type-form button, .practice-controls button{
+  font-family:system-ui,sans-serif;font-size:1rem;cursor:pointer;
+  padding:.65rem 1.1rem;border-radius:10px;border:1px solid var(--accent);
+  background:var(--accent);color:#fff;
+}
+.type-form button:hover, .practice-controls button:hover{background:var(--accent-dark)}
+.practice-controls button:disabled{opacity:.45;cursor:default}
+.no-speech{color:var(--muted);font-size:.9rem}
+
+/* ---- Answer card ---- */
+.answer-card{
+  background:var(--surface);
+  border:1px solid var(--border);
+  border-radius:var(--radius);
+  padding:1.3rem 1.4rem;
+  box-shadow:0 6px 22px rgba(43,33,24,.07);
+}
+.answer-top{
+  display:flex;justify-content:space-between;align-items:flex-start;gap:1rem;flex-wrap:wrap;
+}
+.a-word{font-size:2.6rem;font-weight:bold;line-height:1.1}
+.a-perso{font-size:1.9rem;color:var(--accent-dark);text-align:left}
+.play-btn{
+  font-family:system-ui,sans-serif;font-size:1rem;cursor:pointer;
+  background:var(--accent-soft);color:var(--accent-dark);
+  border:1px solid var(--accent);border-radius:999px;padding:.6rem 1.1rem;
+  white-space:nowrap;
+}
+.play-btn:hover{background:var(--accent);color:#fff}
+.a-meta{display:flex;gap:.8rem;align-items:center;margin-top:.3rem}
+.a-ipa{color:var(--muted);font-style:italic}
+.a-pos{
+  font-family:system-ui,sans-serif;font-size:.78rem;text-transform:uppercase;letter-spacing:.06em;
+  background:var(--accent-soft);border-radius:999px;padding:.15rem .6rem;color:var(--accent-dark);
+}
+.a-meaning{font-size:1.15rem;margin:.8rem 0 .4rem}
+.a-equiv{
+  display:flex;gap:2rem;flex-wrap:wrap;font-size:1.15rem;
+  border-top:1px dashed var(--border);padding-top:.7rem;
+}
+.a-examples{
+  display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-top:1rem;
+}
+@media (max-width:560px){.a-examples{grid-template-columns:1fr}}
+.ex{background:var(--bg);border:1px solid var(--border);border-radius:12px;padding:.8rem 1rem}
+.ex h4{margin:0 0 .35rem;font-family:system-ui,sans-serif;font-size:.8rem;text-transform:uppercase;letter-spacing:.07em;color:var(--accent-dark)}
+.ex p{margin:.15rem 0}
+.ex-en{color:var(--muted);font-style:italic}
+.practice-link{
+  margin-top:1rem;background:none;border:none;cursor:pointer;padding:0;
+  font-family:system-ui,sans-serif;font-size:.95rem;color:var(--accent);text-decoration:underline;
+}
+.not-found{
+  background:#fbeeee;border:1px solid #e5c4c4;color:#7c2d2d;
+  border-radius:var(--radius);padding:.9rem 1.1rem;
+}
+
+/* ---- Practice ---- */
+.honest-small{font-size:.9rem;color:var(--muted)}
+.practice-controls{display:flex;gap:.6rem;flex-wrap:wrap;margin-top:.8rem}
+.practice-controls button.recording{background:#c22f2f;border-color:#c22f2f}
+
+/* ---- Browse ---- */
+.browse-section input{
+  width:100%;font-size:1rem;padding:.7rem .9rem;border-radius:10px;
+  border:1px solid var(--border);background:var(--surface);color:var(--ink);
+}
+.browse-grid{
+  display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));
+  gap:.6rem;margin-top:1rem;
+}
+.browse-item{
+  text-align:left;cursor:pointer;
+  background:var(--surface);border:1px solid var(--border);border-radius:12px;
+  padding:.7rem .85rem;font-family:inherit;color:var(--ink);
+}
+.browse-item:hover{border-color:var(--accent)}
+.browse-item .bw{font-size:1.2rem;font-weight:bold;display:block}
+.browse-item .bm{color:var(--muted);font-size:.92rem}
+.browse-item .bp{font-size:1.05rem;color:var(--accent-dark)}
+
+/* ---- Oral archive ---- */
+.oral-list{display:grid;gap:1rem}
+.oral-item{
+  background:var(--surface);border:1px solid var(--border);
+  border-radius:var(--radius);padding:1rem 1.2rem;
+}
+.oral-item h3{margin:0 0 .2rem}
+.oral-item p{margin:0 0 .6rem;color:var(--muted)}
+.oral-item audio{width:100%}
+
+footer{
+  border-top:1px solid var(--border);
+  color:var(--muted);font-size:.9rem;
+  max-width:44rem;margin:0 auto;padding:1.2rem 1rem 2.4rem;
+}
