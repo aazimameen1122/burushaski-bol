@@ -1,0 +1,11 @@
+# Burushaski Bol — Docker Compose (Scaler x Wispr Flow Round 2 checklist)
+# Static site, no build step, no backend, no API keys.
+#   docker compose up
+# then open http://localhost:8080
+services:
+  web:
+    image: nginx:alpine
+    ports:
+      - "8080:80"
+    volumes:
+      - ./:/usr/share/nginx/html:ro

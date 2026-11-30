@@ -38,10 +38,21 @@ to "understand" Burushaski. Instead:
 It is a fully static site — no build step, no backend, no API keys.
 
 ```bash
+docker compose up
+# open http://localhost:8080
+```
+
+Or without Docker:
+
+```bash
 cd burushaski-bol
 python3 -m http.server 8000
 # open http://localhost:8000
 ```
+
+**Environment variables:** none. There are no API keys, secrets, or
+environment variables to configure — the app runs entirely from the files
+in this repo.
 
 Or deploy the folder as-is to GitHub Pages (Settings → Pages → deploy from branch).
 Voice input needs Chrome/Edge (Web Speech API) and, on some browsers, an HTTPS or
